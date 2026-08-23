@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Help on Using the Image Inpainting App</h2>
+    <p>
+        Below are instructions and recommendations for correctly using the
+        <b>Image Inpainting App</b>: a Qt-based application to restore images
+        with various inpainting methods.
+    </p>
+
+    <h2><span style='color:#00A000;'>Typical workflow</span></h2>
+    <ol>
+        <li><b>Import image</b> from the <i>File</i> menu or the toolbar.</li>
+        <li>Optionally apply <b>Noise</b> from the <i>Algorithms</i> menu to
+            generate a degraded image to restore.</li>
+        <li>Enable <b>Draw mode</b> and paint over the regions you want to
+            reconstruct. The painted area becomes the <i>inpainting mask</i>.
+            Adjust the stroke with <b>Pencil properties</b>.</li>
+        <li>Pick an algorithm from the <i>Algorithms</i> menu, tune its
+            parameters in the panel that appears, and apply it.</li>
+        <li>Compare the results with the <b>Original / Noisy / Inpainted /
+            Inpainting mask</b> buttons, then <b>Save image</b>.</li>
+    </ol>
+
+    <h2><span style='color:#00A000;'>Toolbar and buttons</span></h2>
+    <ul>
+        <li><b>Import image</b> &mdash; load an image from disk.</li>
+        <li><b>Save image</b> &mdash; export the currently displayed image.</li>
+        <li><b>Draw mode</b> &mdash; activate the pencil (only available in
+            <i>Noise</i> image mode).</li>
+        <li><b>Pencil properties</b> &mdash; adjust colour and thickness.</li>
+        <li><b>Original image</b> / <b>Noisy image</b> / <b>Inpainted image</b> /
+            <b>Inpainting mask</b> &mdash; switch the displayed image.</li>
+        <li><b>Reset draw</b> &mdash; discard the pencil drawing.</li>
+        <li><b>Clear all</b> &mdash; clear all images and reset the setup.</li>
+    </ul>
+
+    <h2><span style='color:#00A000;'>Available algorithms</span></h2>
+    <ul>
+        <li><b>Maxwell-Heaviside</b> &mdash; based on the Maxwell-Heaviside
+            equations.</li>
+        <li><b>Cahn-Hilliard</b> &mdash; based on the Cahn-Hilliard equation.</li>
+        <li><b>Burgers' Viscous</b> &mdash; based on the viscous Burgers'
+            equation.</li>
+        <li><b>Telea</b> &mdash; the TELEA algorithm from OpenCV.</li>
+        <li><b>Navier-Stokes</b> &mdash; OpenCV inpainting based on the
+            Navier-Stokes equations.</li>
+        <li><b>Criminisi</b> &mdash; exemplar-based inpainting, good for large
+            textured regions.</li>
+        <li><b>Fast Digital</b> &mdash; fast convolution-based inpainting.</li>
+        <li><b>Laplacian</b> &mdash; Laplacian digital image inpainting.</li>
+        <li><b>Heat (Harmonic) Equation</b> &mdash; diffusion-based inpainting.</li>
+    </ul>
+
+    <h2><span style='color:#00A000;'>Recommendations</span></h2>
+    <ul>
+        <li>Diffusion-based methods (Harmonic, Laplacian, Cahn-Hilliard) work
+            best on <i>thin</i> defects such as scratches, text or cracks.</li>
+        <li>Exemplar-based methods (Criminisi) work best when a <i>large</i>
+            textured region has to be invented.</li>
+        <li>The <i>Algorithms</i> menu stays disabled until an image is
+            loaded.</li>
+        <li>Iterative solvers can take a while on large images; the status bar
+            reports progress.</li>
+    </ul>
+
+    <h2><span style='color:#00A000;'>More information</span></h2>
+    <p>
+        Full documentation, sample results and algorithm references are
+        available in the project repository:<br/>
+        <a href="https://github.com/agarnung/image-inpainting-app">https://github.com/agarnung/image-inpainting-app</a>
+    </p>
+</body>
+</html>
